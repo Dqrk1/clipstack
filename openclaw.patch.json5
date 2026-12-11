@@ -1,0 +1,13 @@
+{
+  agents: {
+    defaults: {
+      workspace: "C:\\Users\\danie\\Documents\\gemini jai\\clipstack",
+      heartbeat: {
+        every: "15m",
+        target: "last",
+        lightContext: true,
+        isolatedSession: true
+      }
+    }
+  }
+}

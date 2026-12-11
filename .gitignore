@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+target/
+**/*.rs.bk
+
+# Tauri & Frontend build outputs
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local environment & databases
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.clipstack
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
