@@ -1,7 +1,7 @@
 # ClipStack — Autonomous Build Roadmap
 
 ## Phase 1: Workspace, Tauri v2 & CI Bootstrap
-- [ ] Frontend-Grundgerüst anlegen: `package.json` (React 18 + TypeScript + Vite + Scripts `dev`, `build`, `typecheck`), `tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`. Danach `npm install`, `npm run typecheck` und `npm run build` ausführen.
+- [ ] Frontend-Grundgerüst anlegen: `package.json` (React 18 + TypeScript + Vite + Scripts `dev`, `build`, `typecheck`), `tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`. Danach `npm.cmd install`, `npm.cmd run typecheck` und `npm.cmd run build` ausführen.
 - [ ] Pure-Rust Core-Crate `crates/clipstack-core` anlegen (`Cargo.toml` im Root als Workspace + `crates/clipstack-core/Cargo.toml` + `crates/clipstack-core/src/lib.rs` mit `pub fn version() -> &'static str` + erstem Unit-Test) und mit `cargo test -p clipstack-core` prüfen.
 - [ ] Tauri v2 Backend unter `src-tauri/` anlegen (`src-tauri/Cargo.toml` mit Dependency auf `clipstack-core`, `src-tauri/tauri.conf.json`, `src-tauri/build.rs`, `src-tauri/src/main.rs`, `src-tauri/src/lib.rs`) und mit `cargo check --workspace` prüfen.
 - [ ] GitHub Actions Workflow `.github/workflows/ci.yml` einrichten (`cargo test -p clipstack-core`, `cargo clippy --workspace -- -D warnings`, `npm run typecheck`, `npm run build`).

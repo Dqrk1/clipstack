@@ -10,6 +10,7 @@ Arbeitsbranch: `dev`
 - Brich NIEMALS wegen angeblichem Umfang (`beyond the scope of a single run`) mit `outcome: blocked` ab. Jedes Ticket ist genau für einen Durchlauf ausgelegt — schreibe sofort den Code und die Dateien für genau dieses eine Ticket.
 - Schreibe vollständigen, idiomatischen Rust- und TypeScript-Code ohne Stubs (`todo!()`, `unimplemented!()`, `TODO`-Platzhalter).
 - Halte reine Fachlogik (Crypto, DB, Classifier, Suche, Snippets) in `crates/clipstack-core`, damit alle Unit-Tests headless ohne GUI laufen.
+- Auf Windows IMMER `npm.cmd` und `npx.cmd` (niemals `npm` oder `npx` direkt) verwenden, da PowerShell sonst `npm.ps1` mit `PSSecurityException` blockiert.
 - Prüfe vor dem Bauen, ob `cargo` / `node` / `git` im `PATH` verfügbar sind. Falls ein erforderliches Tool (z. B. `cargo` oder `gh`) fehlt, notiere den genauen Blocker in `clipstack/tasks/LOG.md` und melde ihn klar statt zu raten.
 
 ## Ablauf pro Tick
@@ -20,7 +21,7 @@ Arbeitsbranch: `dev`
    - Führe die passenden Verifikations-Checks aus:
      - Sobald `crates/clipstack-core` existiert: `cargo test -p clipstack-core`
      - Sobald Cargo Workspace existiert: `cargo clippy --workspace -- -D warnings`
-     - Sobald `package.json` existiert: `npx tsc --noEmit` und `npm run build`
+     - Sobald `package.json` existiert: `npx.cmd tsc --noEmit` und `npm.cmd run build`
    - **Nur wenn alle anwendbaren Checks mit Exit-Code 0 bestehen:**
      - Markiere den Punkt in `clipstack/tasks/TODO.md` als `[x]`.
      - Ergänze einen kurzen Eintrag in `clipstack/tasks/LOG.md` (Datum/Uhrzeit, Ticket, Test-Ergebnis, geänderte Dateien).
