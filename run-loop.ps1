@@ -3,7 +3,7 @@ $ErrorActionPreference = "Continue"
 
 $RepoUrl = "https://github.com/Dqrk1/clipstack.git"
 $WorkDir = "C:\Users\V2-M6\.openclaw\workspace\clipstack"
-$Model = "ollama/gpt-oss-20b-neo:latest"
+$Model = "ollama/qwen3:14b"
 
 Write-Host "ClipStack Endlosschleife gestartet (Beenden mit Strg+C)..." -ForegroundColor Green
 
