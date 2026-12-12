@@ -7,6 +7,7 @@ Arbeitsbranch: `dev`
 - Arbeite ausschließlich im Repo-Ordner `C:\Users\V2-M6\.openclaw\workspace\clipstack` und auf dem Git-Branch `dev`.
 - Alle Repo-Dateien (`tasks\TODO.md`, `tasks\LOG.md`, `crates\clipstack-core`) liegen **im Unterordner `clipstack`**, niemals im übergeordneten Workspace-Root (`C:\Users\V2-M6\.openclaw\workspace\tasks` existiert nicht).
 - Niemals `git push --force`, niemals direkt auf `main` pushen.
+- Brich NIEMALS wegen angeblichem Umfang (`beyond the scope of a single run`) mit `outcome: blocked` ab. Jedes Ticket ist genau für einen Durchlauf ausgelegt — schreibe sofort den Code und die Dateien für genau dieses eine Ticket.
 - Schreibe vollständigen, idiomatischen Rust- und TypeScript-Code ohne Stubs (`todo!()`, `unimplemented!()`, `TODO`-Platzhalter).
 - Halte reine Fachlogik (Crypto, DB, Classifier, Suche, Snippets) in `crates/clipstack-core`, damit alle Unit-Tests headless ohne GUI laufen.
 - Prüfe vor dem Bauen, ob `cargo` / `node` / `git` im `PATH` verfügbar sind. Falls ein erforderliches Tool (z. B. `cargo` oder `gh`) fehlt, notiere den genauen Blocker in `clipstack/tasks/LOG.md` und melde ihn klar statt zu raten.

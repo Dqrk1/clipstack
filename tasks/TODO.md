@@ -1,10 +1,11 @@
 # ClipStack — Autonomous Build Roadmap
 
 ## Phase 1: Workspace, Tauri v2 & CI Bootstrap
-- [ ] Tauri v2 Projekt mit React + TypeScript + Vite initialisieren (`src-tauri/`, `src/`), `package.json` Scripts (`typecheck`, `build`) prüfen und Basis-Setup committen.
-- [ ] Cargo Workspace umbauen: `crates/clipstack-core` als pure-Rust Library-Crate anlegen und in `src-tauri/Cargo.toml` einbinden.
-- [ ] GitHub Actions Workflow `.github/workflows/ci.yml` einrichten: `cargo test -p clipstack-core`, `cargo clippy --workspace -- -D warnings`, `npm run typecheck`, `npm run build`.
-- [ ] Basis-Tray-Icon & leeres Overlay-Fenster in Tauri v2 konfigurieren (`decorations: false`, `transparent: true`, `alwaysOnTop: true`, `skipTaskbar: true`, beim Start versteckt).
+- [ ] Frontend-Grundgerüst anlegen: `package.json` (React 18 + TypeScript + Vite + Scripts `dev`, `build`, `typecheck`), `tsconfig.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`. Danach `npm install`, `npm run typecheck` und `npm run build` ausführen.
+- [ ] Pure-Rust Core-Crate `crates/clipstack-core` anlegen (`Cargo.toml` im Root als Workspace + `crates/clipstack-core/Cargo.toml` + `crates/clipstack-core/src/lib.rs` mit `pub fn version() -> &'static str` + erstem Unit-Test) und mit `cargo test -p clipstack-core` prüfen.
+- [ ] Tauri v2 Backend unter `src-tauri/` anlegen (`src-tauri/Cargo.toml` mit Dependency auf `clipstack-core`, `src-tauri/tauri.conf.json`, `src-tauri/build.rs`, `src-tauri/src/main.rs`, `src-tauri/src/lib.rs`) und mit `cargo check --workspace` prüfen.
+- [ ] GitHub Actions Workflow `.github/workflows/ci.yml` einrichten (`cargo test -p clipstack-core`, `cargo clippy --workspace -- -D warnings`, `npm run typecheck`, `npm run build`).
+- [ ] Basis-Tray-Icon & leeres Overlay-Fenster in `src-tauri/tauri.conf.json` + `src-tauri/src/lib.rs` konfigurieren (`decorations: false`, `transparent: true`, `alwaysOnTop: true`, `skipTaskbar: true`, beim Start versteckt).
 
 ## Phase 2: Verschlüsselung & Persistenter Store (`clipstack-core`)
 - [ ] Crypto-Modul (`crypto.rs`): XChaCha20-Poly1305 Verschlüsselung/Entschlüsselung + Argon2id Key-Derivation + Zufalls-Nonce pro Eintrag + `zeroize` für sensible Buffer + Unit-Tests (Roundtrip, falscher Key schlägt fehl, Tamper-Check).
