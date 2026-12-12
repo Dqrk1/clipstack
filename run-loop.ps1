@@ -14,14 +14,13 @@ while ($true) {
 
     $prompt = @"
 Arbeitsordner ist $WorkDir.
-1) Falls $WorkDir\.git nicht existiert: fuehre 'git clone -b dev $RepoUrl $WorkDir' aus. Sonst fuehre 'git -C $WorkDir pull origin dev' aus.
-2) Lies '$WorkDir\tasks\TODO.md' und '$WorkDir\HEARTBEAT.md'.
-3) Suche den ALLERERSTEN offenen Punkt '[ ]' in '$WorkDir\tasks\TODO.md'. Wenn keiner mehr offen ist, plane 3 neue konkrete Aufgaben unter einer neuen Phase ein.
-4) Setze GENAU diesen einen offenen Punkt sofort komplett um (Dateien mit write/edit schreiben, Befehle mit exec ausfuehren — auf Windows IMMER 'npm.cmd' und 'npx.cmd' statt 'npm'/'npx' nutzen, Tests & Build laufen lassen).
-5) Nur wenn alle Checks gruen sind: markiere den Punkt in '$WorkDir\tasks\TODO.md' mit '[x]', ergaenze 1 Zeile in '$WorkDir\tasks\LOG.md', fuehre 'git -C $WorkDir add -A', 'git -C $WorkDir commit -m "feat(clipstack): complete next todo task"' und 'git -C $WorkDir push origin dev' aus.
-WICHTIG: Gib NIEMALS 'blocked' oder 'NO_REPLY' aus, sondern schreibe die Dateien fuer diesen einen Schritt direkt.
+1) Pruefe ob $WorkDir\.git existiert: falls NICHT fuehre 'git clone -b dev $RepoUrl $WorkDir' aus, sonst 'git -C $WorkDir pull origin dev'.
+2) Lies ZUERST mit 'read' '$WorkDir\tasks\TODO.md' und '$WorkDir\HEARTBEAT.md'. Ueberschreibe oder kuerze NIEMALS bestehende Phasen in TODO.md!
+3) Nimm den ALLERERSTEN offenen Punkt '[ ]' aus '$WorkDir\tasks\TODO.md' und setze GENAU diesen einen Punkt komplett um (Dateien mit write/edit schreiben, auf Windows IMMER 'npm.cmd' und 'npx.cmd' statt 'npm'/'npx' nutzen, Checks ausfuehren).
+4) Nur wenn alle Checks gruen sind: aendere mit 'edit' NUR das eine '[ ]' zu '[x]' in '$WorkDir\tasks\TODO.md', ergaenze 1 Zeile in '$WorkDir\tasks\LOG.md', fuehre 'git -C $WorkDir add -A', 'git -C $WorkDir commit -m "feat(clipstack): complete todo task"' und 'git -C $WorkDir push origin dev' aus.
+WICHTIG: Gib NIEMALS 'blocked' oder 'NO_REPLY' aus.
 "@ -replace "`r`n", " "
 
-    openclaw agent --session-key $sessionKey --model $Model --message $prompt
+    openclaw agent --session-key $sessionKey --model $Model --thinking low --message $prompt
     Start-Sleep -Seconds 2
 }
